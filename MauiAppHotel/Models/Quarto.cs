@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace MauiAppHotel.Models
+﻿namespace MauiAppHotel.Models
 {
-    internal class Quarto
+    public class Quarto
     {
-        public string Descricao { get; set; }
-        public double ValorDiariaAdulto { get; set; }
-        public double ValorDiariaCrianca { get; set; }
+        public string Descricao { get; set; } = string.Empty;
+
+        // Valor da diária por adulto
+        public decimal ValorDiariaAdulto { get; set; } = 250;
+
+        // Valor da diária por criança
+        public decimal ValorDiariaCrianca { get; set; } = 150;
     }
 }
-

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.Sobre"
+             Title="Sobre"
+             BackgroundColor="{StaticResource Gray100}"
+             NavigationPage.HasNavigationBar="True">
+
+    <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+        <Label Text="🏨 Aplicativo de Gestão Hoteleira"
+               FontSize="32"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="{StaticResource Primary}" />
+
+        <Label Text="Este aplicativo foi criado para fazer o cálculo de diárias e reservas de hospedagem, dentro do aprendizado da ETEC em .NET MAUI."
+               FontSize="18"
+               TextColor="{StaticResource Gray900}"
+               HorizontalTextAlignment="Center" />
+
+        <Frame BackgroundColor="{StaticResource White}" Padding="20" CornerRadius="15" Margin="0,20,0,0">
+            <VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label Text="Desenvolvido por:" TextColor="{StaticResource Primary}" FontSize="Subtitle"/>
+                <Label Text="Artur Garcia" TextColor="{StaticResource Gray900}" FontSize="Title" FontAttributes="Bold"/>
+                <Label Text="Ano de Desenvolvimento: 2025" TextColor="{StaticResource Gray900}" FontSize="Subtitle"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Voltar"
+                BackgroundColor="{StaticResource Primary}"
+                TextColor="{StaticResource White}"
+                CornerRadius="12"
+                HeightRequest="50"
+                Clicked="OnVoltarClicked" />
+
+    </VerticalStackLayout>
+</ContentPage>
+

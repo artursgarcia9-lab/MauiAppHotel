@@ -1,46 +1,65 @@
+using MauiAppHotel.Models;
+
 namespace MauiAppHotel.Views;
 
 public partial class ContratacaoHospedagem : ContentPage
 {
-    App PropriedadesApp;
-
     public ContratacaoHospedagem()
     {
         InitializeComponent();
 
-        // Correção dos diagnósticos CS8600 e CS8601:
-        PropriedadesApp = Application.Current as App ?? throw new InvalidOperationException("Application.Current não está inicializada ou não é do tipo App.");
+        // Lista de quartos
+        pck_quarto.ItemsSource = App.lista_quartos; // Acesso estático
 
-        pck_quarto.ItemsSource = PropriedadesApp.lista_quartos;
+        // Datas do DatePicker
+        DateTime hoje = DateTime.Now;
+        dtpck_checkin.MinimumDate = hoje;
+        dtpck_checkin.MaximumDate = hoje.AddMonths(1);
 
-        dtpck_checkin.MinimumDate = DateTime.Now;
-        dtpck_checkin.MaximumDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month + 1, DateTime.Now.Day);
+        DateTime checkin = dtpck_checkin.Date ?? hoje;
+        dtpck_checkout.MinimumDate = checkin.AddDays(1);
+        dtpck_checkout.MaximumDate = checkin.AddMonths(6);
+    }
 
-        dtpck_checkout.MinimumDate = dtpck_checkin.Date.GetValueOrDefault().AddDays(1);
-        dtpck_checkout.MaximumDate = dtpck_checkin.Date.GetValueOrDefault().AddMonths(6);
+    private void dtpck_checkin_DateSelected(object sender, DateChangedEventArgs e)
+    {
+        DateTime dataCheckIn = dtpck_checkin.Date ?? DateTime.Now;
+        dtpck_checkout.MinimumDate = dataCheckIn.AddDays(1);
+        dtpck_checkout.MaximumDate = dataCheckIn.AddMonths(6);
     }
 
     private async void Button_Clicked(object sender, EventArgs e)
     {
         try
         {
-            await Navigation.PushAsync(new HospedagemContratada());
+            if (pck_quarto.SelectedItem == null)
+            {
+                await DisplayAlert("Ops", "Selecione uma suíte antes de avançar.", "OK");
+                return;
+            }
+
+            Hospedagem hospedagem = new Hospedagem
+            {
+                QuartoSelecionado = (Quarto)pck_quarto.SelectedItem,
+                QntAdultos = (int)stp_adultos.Value,
+                QntCriancas = (int)stp_criancas.Value,
+                DataCheckIn = dtpck_checkin.Date ?? DateTime.Now,
+                DataCheckOut = dtpck_checkout.Date ?? DateTime.Now.AddDays(1)
+            };
+
+            await Navigation.PushAsync(new HospedagemContratada
+            {
+                BindingContext = hospedagem
+            });
         }
         catch (Exception ex)
         {
-            await DisplayAlertAsync("Ops", ex.Message, "OK");
+            await DisplayAlert("Ops", ex.Message, "OK");
         }
     }
 
-    private void dtpck_checkin_DateSelected(object sender, DateChangedEventArgs e)
+    private async void OnSobreClicked(object sender, EventArgs e)
     {
-        DatePicker? elemento = sender as DatePicker;
-        if (elemento is null)
-            return;
-
-        DateTime data_selecionada_checkin = elemento.Date.GetValueOrDefault();
-
-        dtpck_checkout.MinimumDate = data_selecionada_checkin.AddDays(1);
-        dtpck_checkout.MaximumDate = data_selecionada_checkin.AddMonths(6);
+        await Navigation.PushAsync(new Sobre());
     }
 }
